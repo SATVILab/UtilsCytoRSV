@@ -113,7 +113,7 @@ test_that("punctuation in requested marker names is matched literally", {
     result <- sum_over_markers(x, cmbn = "combo", markers_to_keep = m, resp = "n")
     expect_equal(result$n[match(paste0(m, c("+", "-")), result$combo)], c(3, 4))
   }
-  expect_error(keep_markers("CD3X1+", "CD3.1", c("+", "-")), "exactly once")
+  expect_error(select_markers("CD3X1+", c("+", "-"), keep = "CD3.1"), "exactly once")
 })
 
 test_that("distinct level indicators separate HLA-DR from DR", {
@@ -122,5 +122,5 @@ test_that("distinct level indicators separate HLA-DR from DR", {
                           markers_to_keep = "DR", resp = "n")
   expect_equal(out$combo, "DR~2~")
   expect_equal(out$n, 3)
-  expect_error(keep_markers("HLA-DR~1~", "DR", c("~1~", "~2~")), "exactly once")
+  expect_error(select_markers("HLA-DR~1~", c("~1~", "~2~"), keep = "DR"), "exactly once")
 })

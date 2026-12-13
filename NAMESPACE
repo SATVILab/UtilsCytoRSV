@@ -7,6 +7,7 @@ export(chnl_to_marker)
 export(get_chnl)
 export(get_ecdf_list)
 export(get_marker)
+export(infer_markers)
 export(marker_lab)
 export(marker_to_chnl)
 export(plot_cyto)
@@ -14,5 +15,7 @@ export(plot_cyto_grid)
 export(subtract_background)
 export(sum_over_markers)
 import(ggplot2)
-importFrom(stats,ecdf)
-importFrom(stats,setNames)
+importFrom(stats,
+  ecdf,
+  setNames
+)

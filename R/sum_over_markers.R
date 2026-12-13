@@ -18,6 +18,9 @@
 #' @param markers_to_keep Names of markers to retain, in output order.
 #'   Each must occur exactly once in every combination. Other markers are
 #'   summed over. Omit both marker arguments to sum over all markers.
+#' @param markers Optional complete vector of marker names. By default the
+#'   first combination determines the panel, using requested marker names as
+#'   hints. Every row must contain exactly that panel, in any order.
 #' @param resp character vector.
 #' Names of columns to sum over
 #' (may specify more than one, e.g. unstim and stim columns).
@@ -27,11 +30,9 @@
 #' needs to be implemented.
 #'
 #' @details
-#' Marker names are literal. If a level sign also occurs in a marker name,
-#' \code{HLA-DR+} could mean either one positive HLA-DR marker or two markers
-#' (HLA negative and DR positive). To distinguish these, encode combinations
-#' with separate indicators, e.g. \code{HLA-DR~2~DR~1~}, and supply
-#' \code{levels = c("~1~", "~2~")}.
+#' Inspect \code{dput(infer_markers(x))} for a combination vector \code{x}.
+#' If the inferred names split a marker such as HLA-DR, pass the corrected
+#' panel in \code{markers}. See \code{\link{infer_markers}}.
 #'
 #' If cytokine combinations are expressed in COMPASS format
 #' (in other words separate cytokines by & and specify
@@ -69,12 +70,10 @@ sum_over_markers <- function(.data,
                              markers_to_sum = NULL,
                              markers_to_keep = NULL,
                              resp,
-                             out_of_range = c(0, 1)) {
-  if (is.null(markers_to_sum) && !is.null(markers_to_keep)) {
-    .data[[cmbn]] <- keep_markers(.data[[cmbn]], markers_to_keep, levels)
-  } else {
-    .data[[cmbn]] <- remove_markers(.data[[cmbn]], markers_to_sum, levels)
-  }
+                             out_of_range = c(0, 1),
+                             markers = NULL) {
+  .data[[cmbn]] <- select_markers(.data[[cmbn]], levels, markers,
+                                  sum = markers_to_sum, keep = markers_to_keep)
 
   cn_vec_final <- intersect(names(.data), c(resp, cmbn, grp))
   .data <- .data |>

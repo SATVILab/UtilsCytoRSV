@@ -128,6 +128,11 @@ data_out <- sum_over_markers(
 )
 ```
 
+To check the marker names, run `dput(infer_markers(data_test$cyt_combn))`.
+If a name contains a sign, edit the printed vector and pass it as `markers`.
+For example, use `markers = c("HLA-DR", "CD3")` for `HLA-DR+CD3-`.
+Every combination must contain the same markers once each, in any order.
+
 ### Calculations
 
 #### Frequencies and Proportions with `calc_freq()` and `calc_prop()`
