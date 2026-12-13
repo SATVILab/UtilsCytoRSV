@@ -16,7 +16,6 @@ Imports:
     ggplot2,
     cowplot,
     dplyr,
-    stringr,
     stats
 Suggests:
     UtilsGGSV,
