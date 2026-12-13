@@ -10,7 +10,7 @@
 #' @param lab named character vector. If not \code{NULL}, then
 #' the axis titles for marker are selected using it.
 #' @param limits_expand list. If not \code{NULL},
-#' then it is (effectively) passed onto \code{ggplot2::limits_expand} to
+#' then it is (effectively) passed onto \code{ggplot2::expand_limits} to
 #' ensure that certain values are included in the plot (such as, for example, 0
 #' if that is the minimum value possible
 #' but it may not be plotted).
