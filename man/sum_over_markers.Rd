@@ -53,6 +53,12 @@ needs to be implemented.}
 Calculate summed proportion/frequencies
 }
 \details{
+Marker names are literal. If a level sign also occurs in a marker name,
+\code{HLA-DR+} could mean either one positive HLA-DR marker or two markers
+(HLA negative and DR positive). To distinguish these, encode combinations
+with separate indicators, e.g. \code{HLA-DR~2~DR~1~}, and supply
+\code{levels = c("~1~", "~2~")}.
+
 If cytokine combinations are expressed in COMPASS format
 (in other words separate cytokines by & and specify
 non-expression by !),

@@ -104,3 +104,23 @@ test_that("missing and repeated markers cannot silently pool responses", {
   expect_error(keep("CD3+CD3-"), "CD3")
   expect_error(keep(NA_character_), "missing")
 })
+
+test_that("punctuation in requested marker names is matched literally", {
+  markers <- c("HLA-DR", "IL-2", "CD3(PE)", "A+B", "CD3.1", "A[1]", "A/B", "A*B", "A|B")
+  for (m in markers) {
+    x <- data.frame(combo = paste0("CD38", c("+", "-", "+"), m, c("+", "+", "-")),
+                    n = c(1, 2, 4))
+    result <- sum_over_markers(x, cmbn = "combo", markers_to_keep = m, resp = "n")
+    expect_equal(result$n[match(paste0(m, c("+", "-")), result$combo)], c(3, 4))
+  }
+  expect_error(keep_markers("CD3X1+", "CD3.1", c("+", "-")), "exactly once")
+})
+
+test_that("distinct level indicators separate HLA-DR from DR", {
+  x <- data.frame(combo = c("HLA-DR~1~DR~2~", "DR~2~HLA-DR~2~"), n = 1:2)
+  out <- sum_over_markers(x, cmbn = "combo", levels = c("~1~", "~2~"),
+                          markers_to_keep = "DR", resp = "n")
+  expect_equal(out$combo, "DR~2~")
+  expect_equal(out$n, 3)
+  expect_error(keep_markers("HLA-DR~1~", "DR", c("~1~", "~2~")), "exactly once")
+})
