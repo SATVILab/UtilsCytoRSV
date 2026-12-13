@@ -37,7 +37,7 @@ using functions like \code{cowplot::plot_grid} and
 Default is \code{TRUE}.}
 
 \item{limits_expand}{list. If not \code{NULL},
-then it is (effectively) passed onto \code{ggplot2::limits_expand} to
+then it is (effectively) passed onto \code{ggplot2::expand_limits} to
 ensure that certain values are included in the plot (such as, for example, 0
 if that is the minimum value possible
 but it may not be plotted).
@@ -87,12 +87,7 @@ Uses the following defaults:
 }
 }
 \examples{
-if (!requireNamespace("flowCore", quietly = TRUE)) {
-  if (!requireNamespace("BiocManager", quietly = TRUE)) {
-    install.packages("BiocManager")
-  }
-  BiocManager::install("flowCore")
-}
+if (requireNamespace("flowCore", quietly = TRUE) && requireNamespace("hexbin", quietly = TRUE)) {
 data("GvHD", package = "flowCore")
 ex_tbl <- as.data.frame(flowCore::exprs(GvHD[[1]]))
 marker <- c("FL2-H", "FL3-H")
@@ -106,4 +101,5 @@ plot_cyto(
   marker = marker,
   lab = lab_vec
 )
+}
 }

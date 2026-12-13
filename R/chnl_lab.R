@@ -30,7 +30,7 @@
 #' chnl_lab(fr)
 #' }
 chnl_lab <- function(data) {
-  .install_pkg_bioc("flowCore") # nolint
+  .require_pkg("flowCore")
   adf <- switch(class(data)[1],
     "flowFrame" = flowCore::parameters(data)@data,
     "flowSet" = flowCore::parameters(data[[1]])@data,

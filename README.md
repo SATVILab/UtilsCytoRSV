@@ -112,7 +112,8 @@ data_out <- subtract_background(
 
 #### Summing Over Markers with `sum_over_markers()`
 
-Sum proportions or frequencies over specified markers.
+Sum proportions or frequencies over specified markers. In this example,
+`markers_to_keep = "TNF"` gives the same result as summing over the other three markers.
 
 ``` r
 data("data_count")
@@ -133,6 +134,11 @@ data_out <- sum_over_markers(
   resp = "prop"
 )
 ```
+
+To check the marker names, run `dput(infer_markers(data_test$cyt_combn))`.
+If a name contains a sign, edit the printed vector and pass it as `markers`.
+For example, use `markers = c("HLA-DR", "CD3")` for `HLA-DR+CD3-`.
+Every combination must contain the same markers once each, in any order.
 
 ### Calculations
 
@@ -167,3 +173,7 @@ calc_freq(
 #>  9 cd4   1922.  497.  25.9
 #> 10 cd4   1957.  500.  25.5
 ```
+
+## Development
+
+Open the repository in a devcontainer using `ghcr.io/miguelrodo/devcontainers-main:v1.18.0`. Run `pak::local_install_deps(dependencies = NA)` for required packages. Install optional analysis and test dependencies separately. For cytometry objects install flowCore and flowWorkspace. Two-dimensional plots use hexbin. Custom limits use SATVILab/UtilsGGSV.

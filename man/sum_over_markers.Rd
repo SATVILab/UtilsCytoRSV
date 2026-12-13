@@ -12,7 +12,8 @@ sum_over_markers(
   markers_to_sum = NULL,
   markers_to_keep = NULL,
   resp,
-  out_of_range = c(0, 1)
+  out_of_range = c(0, 1),
+  markers = NULL
 )
 }
 \arguments{
@@ -33,14 +34,12 @@ Indicators for the expression
 and non-expression.
 Default is \code{c("+", "-")}.}
 
-\item{markers_to_sum, markers_to_keep}{character vector.
-Markers to sum over/markers to not keep. Specify
-either one. If both are specified, then markers_to_sum
-is used and markers_to_keep is ignored.
-Default is \code{NULL}.
-Note that only \code{markers_to_sum} is
-implemented thus far, while \code{markers_to_keep} is not
-implemented yet.}
+\item{markers_to_sum}{Names of markers to sum over. Takes precedence
+when both marker arguments are supplied.}
+
+\item{markers_to_keep}{Names of markers to retain, in output order.
+Each must occur exactly once in every combination. Other markers are
+summed over. Omit both marker arguments to sum over all markers.}
 
 \item{resp}{character vector.
 Names of columns to sum over
@@ -50,15 +49,23 @@ Names of columns to sum over
 specifies values that are considered out of range.
 Nothing happens as yet if values are out of range - still
 needs to be implemented.}
+
+\item{markers}{Optional complete vector of marker names. By default the
+first combination determines the panel, using requested marker names as
+hints. Every row must contain exactly that panel, in any order.}
 }
 \description{
 Calculate summed proportion/frequencies
 }
 \details{
+Inspect \code{dput(infer_markers(x))} for a combination vector \code{x}.
+If the inferred names split a marker such as HLA-DR, pass the corrected
+panel in \code{markers}. See \code{\link{infer_markers}}.
+
 If cytokine combinations are expressed in COMPASS format
 (in other words separate cytokines by & and specify
 non-expression by !),
-then use `compassutils::convert_cyt_combn_format` to
+then use `UtilsCompassSV::convert_cyt_combn_format` to
 convert to "standard format", e.g. "IFNg+IL2+".
 }
 \examples{
@@ -79,4 +86,8 @@ data_out <- sum_over_markers(
   levels = c("-", "+"),
   resp = "prop"
 )
+
+# The same totals, keeping only TNF expression.
+sum_over_markers(data_test, grp = c("SubjectID", "VisitType", "stim"),
+                 cmbn = "cyt_combn", markers_to_keep = "TNF", resp = "prop")
 }

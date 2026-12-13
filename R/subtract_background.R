@@ -30,31 +30,17 @@
 #' @export
 subtract_background <- function(.data, grp = NULL, stim, resp, uns,
                                 remove_uns = TRUE) {
-  # keep so that order of columns is
-  # the same at the end as at the start
-  cn_vec_final <- colnames(.data)
-  cn_vec_final <- cn_vec_final[cn_vec_final %in% c(resp, stim, grp)]
-
-  .data <- .data |>
-    dplyr::group_by_at(grp)
-
-  check_uns_per_group <- .data |>
-    dplyr::summarise(n_stim = sum(.data[[stim]] == uns)) |>
-    dplyr::ungroup() |>
-    dplyr::summarise(d1 = sum(n_stim != 1) > 1) |>
-    dplyr::pull(d1)
-  if (check_uns_per_group) {
+  if (anyNA(.data[[stim]]) || length(uns) != 1L || is.na(uns)) {
+    stop("Stimulation and control labels must be present.")
+  }
+  .data <- dplyr::group_by(.data, dplyr::across(dplyr::all_of(grp)))
+  controls <- dplyr::summarise(.data, n = sum(.data[[stim]] == uns), .groups = "drop")
+  if (any(controls$n != 1L)) {
     stop("not every group has one unstim measurement exactly")
   }
-
-  for (resp_curr in resp) {
-    print(resp_curr)
-    .data <- .data |>
-      dplyr::mutate(resp_uns = .data[[resp_curr]][.data[[stim]] == uns])
-    .data[[resp_curr]] <- .data[[resp_curr]] - .data$resp_uns
-    .data <- .data[, -which(colnames(.data) == "resp_uns")]
-  }
-
+  .data <- dplyr::mutate(.data, dplyr::across(
+    dplyr::all_of(resp), ~ .x - .x[.data[[stim]] == uns]
+  ))
 
   if (remove_uns) .data <- .data[!.data[[stim]] == uns, ]
 

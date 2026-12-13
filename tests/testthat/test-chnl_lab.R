@@ -1,7 +1,7 @@
 test_that("chnl_lab works", {
-  .install_pkg_bioc("flowCore") # nolint
+  skip_if_not_installed("flowCore")
   suppressWarnings(data("GvHD", package = "flowCore"))
-  .install_pkg_bioc("flowWorkspace") # nolint
+  skip_if_not_installed("flowWorkspace")
   cs <- flowWorkspace::flowSet_to_cytoset(GvHD)
   lab_vec <- chnl_lab(GvHD)
 
@@ -24,6 +24,7 @@ test_that("chnl_lab works", {
   )
 })
 test_that("get_chnl works", {
+  skip_if_not_installed("flowCore")
   data("GvHD", package = "flowCore")
   chnl_vec <- get_chnl(GvHD)
   expect_identical(
@@ -35,6 +36,7 @@ test_that("get_chnl works", {
 
 
 test_that("marker_lab works", {
+  skip_if_not_installed("flowCore")
   data("GvHD", package = "flowCore")
   lab_vec <- marker_lab(GvHD)
   expect_identical(
@@ -48,6 +50,7 @@ test_that("marker_lab works", {
 })
 
 test_that("get_marker works", {
+  skip_if_not_installed("flowCore")
   data("GvHD", package = "flowCore")
   marker_vec <- get_marker(GvHD)
   expect_identical(
@@ -58,9 +61,9 @@ test_that("get_marker works", {
 })
 
 test_that("chnl_lab works for cytoSets", {
-  .install_pkg_bioc("flowCore") # nolint
+  skip_if_not_installed("flowCore")
   suppressWarnings(data("GvHD", package = "flowCore"))
-  .install_pkg_bioc("flowWorkspace") # nolint
+  skip_if_not_installed("flowWorkspace")
   GvHD <- flowWorkspace::flowSet_to_cytoset(GvHD)
   lab_vec <- chnl_lab(GvHD)
 
@@ -83,6 +86,7 @@ test_that("chnl_lab works for cytoSets", {
   )
 })
 test_that("get_chnl works", {
+  skip_if_not_installed("flowCore")
   data("GvHD", package = "flowCore")
   chnl_vec <- get_chnl(GvHD)
   expect_identical(
@@ -94,6 +98,7 @@ test_that("get_chnl works", {
 
 
 test_that("marker_lab works", {
+  skip_if_not_installed("flowCore")
   data("GvHD", package = "flowCore")
   lab_vec <- marker_lab(GvHD)
   expect_identical(
@@ -107,6 +112,7 @@ test_that("marker_lab works", {
 })
 
 test_that("get_marker works", {
+  skip_if_not_installed("flowCore")
   data("GvHD", package = "flowCore")
   marker_vec <- get_marker(GvHD)
   expect_identical(

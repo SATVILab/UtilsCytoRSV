@@ -5,9 +5,9 @@ test_that("removing marker levels works", {
   cmbn <- cmbn_orig
   markers <- c("IFNg", "IL17")
   expect_identical(
-    remove_markers(
+    select_markers(
       cmbn = cmbn,
-      markers = c("IFNg", "TNF", "IL17"),
+      sum = c("IFNg", "TNF", "IL17"),
       levels = c("-", "+")
     ),
     c("IL2-", "IL2-", "IL2-", "IL2+", "IL2+")
@@ -15,9 +15,9 @@ test_that("removing marker levels works", {
   cmbn <- gsub("\\+", "p", cmbn)
   cmbn <- gsub("\\-", "n", cmbn)
   expect_identical(
-    remove_markers(
+    select_markers(
       cmbn = cmbn,
-      markers = c("IFNg"),
+      sum = c("IFNg"),
       levels = c("n", "p")
     ),
     c(
@@ -31,9 +31,9 @@ test_that("removing marker levels works", {
   levels <- c("~1~", "~2~")
   markers <- "IFNg"
   expect_identical(
-    remove_markers(
+    select_markers(
       cmbn = cmbn,
-      markers = c("IFNg"),
+      sum = c("IFNg"),
       levels = c("~1~", "~2~")
     ),
     c(
@@ -47,9 +47,9 @@ test_that("removing marker levels works", {
   levels <- c("+", "-")
   markers <- "IFNg"
   expect_identical(
-    remove_markers(
+    select_markers(
       cmbn = cmbn,
-      markers = "IFNg-beads",
+      sum = "IFNg-beads",
       levels = levels
     ),
     c(
@@ -62,9 +62,9 @@ test_that("removing marker levels works", {
   levels <- c("+", "-")
   markers <- "IFNg"
   expect_identical(
-    remove_markers(
+    select_markers(
       cmbn = cmbn,
-      markers = c("IFNg-beads"),
+      sum = c("IFNg-beads"),
       levels = levels
     ),
     c(
@@ -73,9 +73,9 @@ test_that("removing marker levels works", {
     )
   )
   expect_identical(
-    remove_markers(
+    select_markers(
       cmbn = cmbn,
-      markers = c("IFNg-beads", "-2349d="),
+      sum = c("IFNg-beads", "-2349d="),
       levels = levels
     ),
     c(

@@ -1,7 +1,7 @@
 Package: UtilsCytoRSV
 Type: Package
 Title: Utility Functions for Working with Cytometry Data
-Version: 0.1.5
+Version: 0.2.1
 Authors@R: person("Miguel J.", "Rodo", email = "miguel.rodo@outlook.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-2036-4878"))
 Description: Provides utility functions for working with cytometry data including 
@@ -16,25 +16,19 @@ Imports:
     ggplot2,
     cowplot,
     dplyr,
-    stringr,
     stats
 Suggests:
-    UtilsCompassSV,
-    here,
-    remotes,
-    BiocManager,
     UtilsGGSV,
     flowCore,
     flowWorkspace,
     testthat (>= 3.0.0),
-    usethis,
-    DataTidyACSCyTOFCytokinesTCells,
     hexbin,
     tibble,
     knitr,
     rmarkdown,
     pkgdown
-RoxygenNote: 7.3.3
 VignetteBuilder: knitr
 Depends: 
     R (>= 4.1.0)
+Remotes: SATVILab/UtilsGGSV
+Config/roxygen2/version: 8.1.2

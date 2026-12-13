@@ -39,7 +39,7 @@ then each row will correspond to one subject and each column will
 correspond to one visittype.
 A special option is to set an element of \code{facet} to \code{'marker'}. This
 means, in a sense, the opposite to before: now all elements in \code{marker} (which
-must now be a list) are the values that are plotted along a given axis. FOr example,
+must now be a list) are the values that are plotted along a given axis. For example,
 if \code{facet = c('x' = 'sampleid', y = 'marker')}, then each row will
 correspond to a particular value of 'sampleid' and each column will
 correspond to a particular element of \code{marker}. In that case, if
@@ -47,14 +47,14 @@ correspond to a particular element of \code{marker}. In that case, if
 column will be plots of the variable \code{'V2'} against the variable \code{'V1'}. The second
 column will be plots of the variable \code{'V4'} against the variable \code{'V3'}.}
 
-\item{facet_subset}{Currently unused. Reserved for future functionality.}
+\item{facet_subset}{Unsupported. Subset the input first.}
 
-\item{facet_plot}{Currently unused. Reserved for future functionality.}
+\item{facet_plot}{Unsupported. Subset the input first.}
 
-\item{n_col}{Currently unused. Reserved for future functionality.}
+\item{n_col}{Number of grid columns.}
 
 \item{limits_expand}{list. If not \code{NULL},
-then it is (effectively) passed onto \code{ggplot2::limits_expand} to
+then it is (effectively) passed onto \code{ggplot2::expand_limits} to
 ensure that certain values are included in the plot (such as, for example, 0
 if that is the minimum value possible
 but it may not be plotted).
@@ -75,17 +75,14 @@ across rows only, across columns only or across neither rows nor columns. . If \
 every x-axis will have the same range and every y-axis will have the same range.
 If \code{'row'}, then every x- and y-axis will have the same range within a
 given column (because it's ACROSS rows, not within). If \code{'col'},
-then every x- and y-axis will have the same range withn a given row. Default is \code{'neither'}.}
+then every x- and y-axis will have the same range within a given row. Default is \code{'all'}.}
 
 \item{font_size}{integer. Font size to be passed on to
 \code{cowplot::theme_cowplot(font_size = <font_size>)}.}
 
 \item{return_grid, return_plots}{logical. If \code{TRUE}, then
 the grid of plots is returned or the plots themselves are returned as a list.
-Default is \code{return_grid = TRUE} and \code{return_plots = FALSE}.
-
-TODO:
-Use ... to pass on any extra arguments to a given plotting function.}
+Default is \code{return_grid = TRUE} and \code{return_plots = FALSE}.}
 }
 \value{
 list with named elements 'p_list' and/or 'p_grid', depending on

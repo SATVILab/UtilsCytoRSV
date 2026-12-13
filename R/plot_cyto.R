@@ -10,7 +10,7 @@
 #' @param lab named character vector. If not \code{NULL}, then
 #' the axis titles for marker are selected using it.
 #' @param limits_expand list. If not \code{NULL},
-#' then it is (effectively) passed onto \code{ggplot2::limits_expand} to
+#' then it is (effectively) passed onto \code{ggplot2::expand_limits} to
 #' ensure that certain values are included in the plot (such as, for example, 0
 #' if that is the minimum value possible
 #' but it may not be plotted).
@@ -64,12 +64,7 @@
 #' @import ggplot2
 #'
 #' @examples
-#' if (!requireNamespace("flowCore", quietly = TRUE)) {
-#'   if (!requireNamespace("BiocManager", quietly = TRUE)) {
-#'     install.packages("BiocManager")
-#'   }
-#'   BiocManager::install("flowCore")
-#' }
+#' if (requireNamespace("flowCore", quietly = TRUE) && requireNamespace("hexbin", quietly = TRUE)) {
 #' data("GvHD", package = "flowCore")
 #' ex_tbl <- as.data.frame(flowCore::exprs(GvHD[[1]]))
 #' marker <- c("FL2-H", "FL3-H")
@@ -83,6 +78,7 @@
 #'   marker = marker,
 #'   lab = lab_vec
 #' )
+#' }
 plot_cyto <- function(data, marker, lab = NULL,
                       coord_equal = TRUE,
                       limits_expand = NULL, limits_equal = FALSE,
@@ -119,9 +115,6 @@ plot_cyto <- function(data, marker, lab = NULL,
   }
   if (!is.numeric(font_size)) {
     stop("font_size must be numeric")
-  }
-  if (!requireNamespace("hexbin", quietly = TRUE)) {
-    .install_pkg_cran("hexbin") # nolint
   }
   invisible(TRUE)
 }
@@ -172,17 +165,11 @@ plot_cyto <- function(data, marker, lab = NULL,
   if (!exc_min) {
     return(plot_tbl)
   }
-  plot_tbl <- plot_tbl |>
-    dplyr::filter(
-      V1 > min(V1) # nolint
-    )
+  keep <- plot_tbl$V1 > min(plot_tbl$V1, na.rm = TRUE)
   if (n_marker == 2) {
-    plot_tbl <- plot_tbl |>
-      dplyr::filter(
-        V2 > min(V2) # nolint
-      )
+    keep <- keep & plot_tbl$V2 > min(plot_tbl$V2, na.rm = TRUE)
   }
-  plot_tbl
+  plot_tbl[which(keep), , drop = FALSE]
 }
 
 .plot_cyto_plot <- function(n_marker,
@@ -278,7 +265,7 @@ plot_cyto <- function(data, marker, lab = NULL,
   if (is.null(limits_expand)) {
     return(p)
   }
-  .install_pkg_github("UtilsGGSV", "SATVILab") # nolint
+  .require_pkg("UtilsGGSV")
   UtilsGGSV::axis_limits(
     p = p, limits_expand = limits_expand
   )
@@ -310,6 +297,7 @@ plot_cyto <- function(data, marker, lab = NULL,
                                      font_size,
                                      marker,
                                      ...) {
+  .require_pkg("hexbin")
   ggplot( # nolint
     plot_tbl, aes(x = V1, y = V2) # nolint
   ) +
@@ -348,8 +336,8 @@ plot_cyto <- function(data, marker, lab = NULL,
 .plot_cyto_biv_axes_expand <- function(p,
                                        limits_equal,
                                        limits_expand) {
-  .install_pkg_github("UtilsGGSV", "SATVILab") # nolint
-
+  if (is.null(limits_expand) && !limits_equal) return(p)
+  .require_pkg("UtilsGGSV")
   UtilsGGSV::axis_limits(
     p = p, limits_expand = limits_expand, limits_equal = limits_equal
   )
