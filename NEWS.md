@@ -1,4 +1,4 @@
-# UtilsCytoRSV 0.2.0
+# UtilsCytoRSV 0.2.1
 
 * `sum_over_markers()` now supports `markers_to_keep` and returns the retained markers in the requested order.
 * Inspect a panel with `infer_markers()` or supply it with `markers`. Aggregation checks that every combination has the same markers.

@@ -1,7 +1,7 @@
 Package: UtilsCytoRSV
 Type: Package
 Title: Utility Functions for Working with Cytometry Data
-Version: 0.2.0
+Version: 0.2.1
 Authors@R: person("Miguel J.", "Rodo", email = "miguel.rodo@outlook.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-2036-4878"))
 Description: Provides utility functions for working with cytometry data including 
