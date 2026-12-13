@@ -21,9 +21,3 @@ level indicators) removed.
 \description{
 Sum over markers
 }
-\details{
-Still need to write remove_other_markers function.
-}
-\seealso{
-retain_marker_levels
-}

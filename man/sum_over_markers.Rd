@@ -33,14 +33,12 @@ Indicators for the expression
 and non-expression.
 Default is \code{c("+", "-")}.}
 
-\item{markers_to_sum, markers_to_keep}{character vector.
-Markers to sum over/markers to not keep. Specify
-either one. If both are specified, then markers_to_sum
-is used and markers_to_keep is ignored.
-Default is \code{NULL}.
-Note that only \code{markers_to_sum} is
-implemented thus far, while \code{markers_to_keep} is not
-implemented yet.}
+\item{markers_to_sum}{Names of markers to sum over. Takes precedence
+when both marker arguments are supplied.}
+
+\item{markers_to_keep}{Names of markers to retain, in output order.
+Each must occur exactly once in every combination. Other markers are
+summed over. Omit both marker arguments to sum over all markers.}
 
 \item{resp}{character vector.
 Names of columns to sum over
@@ -58,7 +56,7 @@ Calculate summed proportion/frequencies
 If cytokine combinations are expressed in COMPASS format
 (in other words separate cytokines by & and specify
 non-expression by !),
-then use `compassutils::convert_cyt_combn_format` to
+then use `UtilsCompassSV::convert_cyt_combn_format` to
 convert to "standard format", e.g. "IFNg+IL2+".
 }
 \examples{
@@ -79,4 +77,8 @@ data_out <- sum_over_markers(
   levels = c("-", "+"),
   resp = "prop"
 )
+
+# The same totals, keeping only TNF expression.
+sum_over_markers(data_test, grp = c("SubjectID", "VisitType", "stim"),
+                 cmbn = "cyt_combn", markers_to_keep = "TNF", resp = "prop")
 }

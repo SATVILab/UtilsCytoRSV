@@ -112,7 +112,8 @@ data_out <- subtract_background(
 
 #### Summing Over Markers with `sum_over_markers()`
 
-Sum proportions or frequencies over specified markers.
+Sum proportions or frequencies over specified markers. In this example,
+`markers_to_keep = "TNF"` gives the same result as summing over the other three markers.
 
 ``` r
 data("data_count")

@@ -6,7 +6,6 @@ test_that("one control is required and source columns survive", {
   expect_equal(subtract(x)$resp_uns, 100)
   expect_equal(subtract(x)$val, 1)
   expect_error(subtract(x[2, ]), "exactly")
-  expect_error(sum_over_markers(x, cmbn = "stim", markers_to_keep = "U", resp = "val"), "unsupported")
 })
 
 test_that("proportions preserve plain data frames and warning preferences", {
