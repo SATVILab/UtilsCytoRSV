@@ -19,16 +19,10 @@ Imports:
     stringr,
     stats
 Suggests:
-    UtilsCompassSV,
-    here,
-    remotes,
-    BiocManager,
     UtilsGGSV,
     flowCore,
     flowWorkspace,
     testthat (>= 3.0.0),
-    usethis,
-    DataTidyACSCyTOFCytokinesTCells,
     hexbin,
     tibble,
     knitr,
@@ -38,3 +32,4 @@ RoxygenNote: 7.3.3
 VignetteBuilder: knitr
 Depends: 
     R (>= 4.1.0)
+Remotes: SATVILab/UtilsGGSV

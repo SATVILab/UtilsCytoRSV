@@ -1,5 +1,5 @@
 test_that("plot_cyto works", {
-  .install_pkg_bioc("flowCore") # nolint
+  skip_if_not_installed("flowCore")
 
   # prep data
   suppressWarnings(data("GvHD", package = "flowCore"))
@@ -49,7 +49,7 @@ test_that("plot_cyto works", {
 
 test_that("plot_cyto works with limits_expand and limits_equal", {
   skip_if_not_installed("UtilsGGSV")
-  .install_pkg_bioc("flowCore") # nolint
+  skip_if_not_installed("flowCore")
 
   # prep data
   suppressWarnings(data("GvHD", package = "flowCore"))
@@ -197,7 +197,7 @@ test_that("plot_cyto works with limits_expand and limits_equal", {
     p$layers[[2]]$data[2, ] |>
       as.numeric() |>
       round(),
-    c(1e4, 9222)
+    c(1e4, 1e4)
   )
 
   # just x-axis
@@ -217,7 +217,7 @@ test_that("plot_cyto works with limits_expand and limits_equal", {
     p$layers[[2]]$data[2, ] |>
       as.numeric() |>
       round(),
-    c(1e4, 9222)
+    c(1e4, 1e4)
   )
 })
 

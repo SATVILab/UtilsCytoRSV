@@ -167,3 +167,7 @@ calc_freq(
 #>  9 cd4   1922.  497.  25.9
 #> 10 cd4   1957.  500.  25.5
 ```
+
+## Development
+
+Open the repository in a devcontainer using `ghcr.io/miguelrodo/devcontainers-main:v1.18.0`. Run `pak::local_install_deps(dependencies = NA)` for required packages. Install optional analysis and test dependencies separately. For cytometry objects install flowCore and flowWorkspace. Two-dimensional plots use hexbin. Custom limits use SATVILab/UtilsGGSV.

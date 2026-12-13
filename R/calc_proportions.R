@@ -42,7 +42,7 @@ calc_freq <- function(.data, den, num,
                       warn = TRUE) {
   .data[, nm] <- .data[[num]] / .data[[den]] * 1e2
   if (remove_counts) {
-    .data <- .data[, -which(colnames(.data) %in% c(den, num))]
+    .data <- .data[, -which(colnames(.data) %in% c(den, num)), drop = FALSE]
   }
   if (warn) {
     if (any(.data[[nm]] > 100, na.rm = TRUE)) {
@@ -61,25 +61,7 @@ calc_prop <- function(.data, den, num,
                       nm = "prop",
                       remove_counts = FALSE,
                       warn = TRUE) {
-  .data <- calc_freq(
-    .data = .data,
-    den = den,
-    num = num,
-    nm = "aweadsfajfk"
-  ) |>
-    dplyr::mutate(aweadsfajfk = aweadsfajfk / 1e2)
-  colnames(.data)[which(colnames(.data) == "aweadsfajfk")] <- nm
-
-  if (remove_counts) {
-    .data <- .data[, -which(colnames(.data) %in% c(den, num))]
-  }
-  if (warn) {
-    if (any(.data[[nm]] > 1, na.rm = TRUE)) {
-      warning("frequencies above 100 observed")
-    }
-    if (any(.data[[nm]] < 0, na.rm = TRUE)) {
-      warning("frequencies below 0 observed")
-    }
-  }
+  .data <- calc_freq(.data, den, num, nm, remove_counts, warn)
+  .data[[nm]] <- .data[[nm]] / 100
   .data
 }

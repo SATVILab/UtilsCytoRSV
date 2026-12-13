@@ -87,12 +87,7 @@ Uses the following defaults:
 }
 }
 \examples{
-if (!requireNamespace("flowCore", quietly = TRUE)) {
-  if (!requireNamespace("BiocManager", quietly = TRUE)) {
-    install.packages("BiocManager")
-  }
-  BiocManager::install("flowCore")
-}
+if (requireNamespace("flowCore", quietly = TRUE) && requireNamespace("hexbin", quietly = TRUE)) {
 data("GvHD", package = "flowCore")
 ex_tbl <- as.data.frame(flowCore::exprs(GvHD[[1]]))
 marker <- c("FL2-H", "FL3-H")
@@ -106,4 +101,5 @@ plot_cyto(
   marker = marker,
   lab = lab_vec
 )
+}
 }

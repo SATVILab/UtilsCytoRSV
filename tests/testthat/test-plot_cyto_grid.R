@@ -1,6 +1,6 @@
 test_that("plot_cyto_grid works", {
   testthat::skip("plot_cyto_grid not yet working")
-  .install_pkg_bioc("flowCore") # nolint
+  skip_if_not_installed("flowCore")
   # prep data
   data("GvHD", package = "flowCore")
   ex_tbl <- flowCore::exprs(GvHD[[1]]) |>

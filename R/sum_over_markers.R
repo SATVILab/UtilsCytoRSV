@@ -63,6 +63,9 @@ sum_over_markers <- function(.data,
                              markers_to_keep = NULL,
                              resp,
                              out_of_range = c(0, 1)) {
+  if (is.null(markers_to_sum) && !is.null(markers_to_keep)) {
+    stop("markers_to_keep is unsupported. Specify markers_to_sum instead.")
+  }
   # keep so that order of columns is
   # the same at the end as at the start
   cn_vec_final <- colnames(.data)
